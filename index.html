@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>777 Trainer</title>
+<meta name="apple-mobile-web-app-title" content="777 Trainer">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="manifest" href="manifest.json">
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#15181c;color:#dfe3e7;font:17px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;text-align:center}
+main{max-width:460px;margin:0 auto;padding:48px 24px}
+img{width:120px;height:120px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+h1{font-size:22px;margin:18px 0 6px}
+.box{background:#22272d;border-radius:12px;padding:16px 18px;margin:22px 0;text-align:left}
+.box b{color:#fff}
+a.go{display:inline-block;background:#1f9d45;color:#fff;text-decoration:none;padding:13px 30px;border-radius:10px;font-weight:600}
+small{color:#8a939c}
+</style>
+</head>
+<body>
+<main id="m">
+<img src="icon-512.png" alt="">
+<h1>777 Trainer</h1>
+<div class="box">
+<b>홈 화면에 추가하기</b> (iPad · iPhone Safari)<br>
+1. 아래쪽(또는 위쪽) <b>공유 버튼 □↑</b><br>
+2. <b>홈 화면에 추가</b> → <b>추가</b><br>
+<small>이 아이콘으로 저장되고, 다음부터 아이콘을 누르면 바로 열립니다.</small>
+</div>
+<a class="go" href="https://script.google.com/macros/s/AKfycbx0rR5Bdrza40y52TgQjKcqZAlDa66KuywHj9z7iA5ogc1t4tiYTtmlDEDt4ChgEil8sQ/exec">트레이너 열기</a>
+<p><small>학습용 · 실제 운항과 장비에 사용하지 않습니다</small></p>
+</main>
+<script>
+// 홈 화면 아이콘으로 열면(?home=1, 새 창) 바로 트레이너로. 처음 열었을 때는 안내를 보여 주고 주소에 ?home=1 을 붙여 둠
+(function () {
+  var URL = 'https://script.google.com/macros/s/AKfycbx0rR5Bdrza40y52TgQjKcqZAlDa66KuywHj9z7iA5ogc1t4tiYTtmlDEDt4ChgEil8sQ/exec', home = /[?&]home=1/.test(location.search), seen = false;
+  try { seen = sessionStorage.getItem('seen') === '1'; sessionStorage.setItem('seen', '1'); } catch (e) {}
+  if (home && !seen) { document.getElementById('m').style.visibility = 'hidden'; location.replace(URL); return; }
+  if (!home) try { history.replaceState(null, '', location.pathname + '?home=1'); } catch (e) {}
+})();
+</script>
+</body>
+</html>
