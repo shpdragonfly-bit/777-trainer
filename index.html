@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>777 Trainer</title>
 <meta name="apple-mobile-web-app-title" content="777 Trainer">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
-<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=2">
+<link rel="manifest" href="manifest.json?v=2">
 <meta name="robots" content="noindex">
 <style>
 body{margin:0;background:#15181c;color:#dfe3e7;font:17px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;text-align:center}
@@ -34,12 +36,12 @@ small{color:#8a939c}
 <p><small>학습용 · 실제 운항과 장비에 사용하지 않습니다</small></p>
 </main>
 <script>
-// 홈 화면 아이콘으로 열면(?home=1, 새 창) 바로 트레이너로. 처음 열었을 때는 안내를 보여 주고 주소에 ?home=1 을 붙여 둠
+// 홈 화면 아이콘으로 실행했을 때만 바로 트레이너로 이동. Safari에서 주소로 열면 항상 이 안내 화면(아이콘 포함)을 보여 줌
 (function () {
-  var URL = 'https://script.google.com/macros/s/AKfycbx0rR5Bdrza40y52TgQjKcqZAlDa66KuywHj9z7iA5ogc1t4tiYTtmlDEDt4ChgEil8sQ/exec', home = /[?&]home=1/.test(location.search), seen = false;
-  try { seen = sessionStorage.getItem('seen') === '1'; sessionStorage.setItem('seen', '1'); } catch (e) {}
-  if (home && !seen) { document.getElementById('m').style.visibility = 'hidden'; location.replace(URL); return; }
-  if (!home) try { history.replaceState(null, '', location.pathname + '?home=1'); } catch (e) {}
+  var URL = 'https://script.google.com/macros/s/AKfycbx0rR5Bdrza40y52TgQjKcqZAlDa66KuywHj9z7iA5ogc1t4tiYTtmlDEDt4ChgEil8sQ/exec';
+  var app = window.navigator.standalone === true;
+  try { app = app || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; } catch (e) {}
+  if (app) { document.getElementById('m').style.visibility = 'hidden'; location.replace(URL); }
 })();
 </script>
 </body>
